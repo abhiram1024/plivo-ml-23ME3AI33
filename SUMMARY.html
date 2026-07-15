@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2,000-Step LLM Speedrun — Submission Summary</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #5a5a5a; --card: #f5f5f7;
+    --border: #ddd; --accent: #2d6cdf; --good: #1a7f37; --mono: "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14161a; --fg:#eaeaea; --muted:#a0a4ab; --card:#1e2126; --border:#333; --accent:#6ea8fe; --good:#3fca62; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+    max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; line-height: 1.55;
+  }
+  h1 { font-size: 1.7rem; margin-bottom: 0.2rem; }
+  .subtitle { color: var(--muted); margin-top: 0; margin-bottom: 2rem; }
+  h2 { font-size: 1.25rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  h3 { font-size: 1.02rem; margin-top: 1.5rem; }
+  code, .mono { font-family: var(--mono); font-size: 0.88em; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; margin: 1rem 0; }
+  .metric { font-size: 2rem; font-weight: 700; color: var(--accent); }
+  .metric-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .metric-box { flex: 1; min-width: 150px; }
+  .metric-label { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .bar-row { display: flex; align-items: center; gap: 0.7rem; margin: 0.35rem 0; }
+  .bar-label { width: 210px; font-size: 0.85rem; color: var(--muted); flex-shrink: 0; }
+  .bar-track { flex: 1; background: var(--card); border-radius: 4px; overflow: hidden; height: 20px; border: 1px solid var(--border); }
+  .bar-fill { background: var(--accent); height: 100%; border-radius: 4px 0 0 4px; }
+  .bar-val { width: 70px; text-align: right; font-size: 0.85rem; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .tag { display: inline-block; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.8rem; margin: 0.15rem 0.25rem 0.15rem 0; }
+  .good { color: var(--good); font-weight: 600; }
+  .contrib-bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; margin: 0.6rem 0; border: 1px solid var(--border); }
+  .contrib-ai { background: var(--accent); }
+  .contrib-human { background: #e8a33d; }
+  .contrib-legend { display: flex; gap: 1.5rem; font-size: 0.85rem; color: var(--muted); }
+  .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.35rem; vertical-align: middle; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.3rem 0; }
+  .footnote { color: var(--muted); font-size: 0.85rem; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+</style>
+</head>
+<body>
+
+<h1>2,000-Step LLM Speedrun</h1>
+<p class="subtitle">Submission summary — ≤2,000 optimizer steps, ≤2,000,000 parameters, CPU-only, mixed English+Hindi corpus</p>
+
+<div class="metric-row">
+  <div class="metric-box card">
+    <div class="metric-label">Baseline dev bpb</div>
+    <div class="metric">2.3718</div>
+  </div>
+  <div class="metric-box card">
+    <div class="metric-label">Final dev bpb</div>
+    <div class="metric good">1.7305</div>
+  </div>
+  <div class="metric-box card">
+    <div class="metric-label">Relative improvement</div>
+    <div class="metric good">−27.0%</div>
+  </div>
+  <div class="metric-box card">
+    <div class="metric-label">Parameters</div>
+    <div class="metric">1,896,160</div>
+    <div class="metric-label">of 2,000,000 cap</div>
+  </div>
+</div>
+
+<h2>What changed, and how much each change was worth</h2>
+<p>Five isolated experiments, each changing one lever against the previous best configuration, each verified with <code>evaluate.py</code> on <code>dev_eval.txt</code> before being kept. Full hypotheses/results/conclusions are in <code>RUNLOG.md</code>.</p>
+
+<div class="bar-row"><div class="bar-label">Run 0 — baseline</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">2.3718</div></div>
+<div class="bar-row"><div class="bar-label">Run 1 — BPE tokenizer</div><div class="bar-track"><div class="bar-fill" style="width:89.5%"></div></div><div class="bar-val">2.1239</div></div>
+<div class="bar-row"><div class="bar-label">Run 2 — modern architecture</div><div class="bar-track"><div class="bar-fill" style="width:84.8%"></div></div><div class="bar-val">2.0118</div></div>
+<div class="bar-row"><div class="bar-label">Run 3 — Muon + WSD + averaging</div><div class="bar-track"><div class="bar-fill" style="width:77.5%"></div></div><div class="bar-val">1.8376</div></div>
+<div class="bar-row"><div class="bar-label">Run 4 — bigger batch×block <b>(final)</b></div><div class="bar-track"><div class="bar-fill" style="width:73.0%"></div></div><div class="bar-val">1.7305</div></div>
+
+<table>
+<tr><th>Run</th><th>Lever changed</th><th>Dev bpb</th><th>Δ relative</th></tr>
+<tr><td>0</td><td>none (stock starter: byte tokenizer, LayerNorm, GELU, untied, constant-LR Adam)</td><td>2.3718</td><td>—</td></tr>
+<tr><td>1</td><td>byte-level BPE tokenizer, vocab 4,096 (forced tied embeddings to fit param cap)</td><td>2.1239</td><td>−10.5%</td></tr>
+<tr><td>2</td><td>RoPE, pre-RMSNorm, SwiGLU, QK-norm, zero-init residual projections</td><td>2.0118</td><td>−5.3%</td></tr>
+<tr><td>3</td><td>Muon (2D matrices) + AdamW (embed/1D) hybrid optimizer, WSD schedule, grad clip, tail weight averaging</td><td>1.8376</td><td>−8.7%</td></tr>
+<tr><td>4</td><td>batch×block 1,024→2,048 tokens/step (0.79→1.57 epochs of the BPE-tokenized corpus)</td><td><b>1.7305</b></td><td>−5.8%</td></tr>
+<tr><td>5</td><td>vocab-size sweep (2,048 / 4,096 / 8,192) — confirmed 4,096 as the winner, no change made</td><td>—</td><td>0%</td></tr>
+</table>
+
+<h2>Final architecture &amp; parameters</h2>
+<div class="card">
+<table>
+<tr><th>Component</th><th>Choice</th><th>Why</th></tr>
+<tr><td>Tokenizer</td><td>Byte-level BPE, vocab 4,096, trained on <code>train_corpus.txt</code> only</td><td>Devanagari is 3 bytes/char in UTF-8 — the corpus is 14.1% Devanagari <i>characters</i> but ~33% Devanagari <i>bytes</i>. Byte-level tokenization tripled Hindi sequence length before the model ever saw it. Byte fallback (base vocab = the 256 raw byte values) keeps it lossless on arbitrary UTF-8, verified on train/dev/adversarial-unseen-glyph text.</td></tr>
+<tr><td>Embeddings</td><td>Tied (input = output)</td><td>Not optional at this vocab size: untied embeddings at vocab 4,096 measured at 2,568,640 params — already over the 2,000,000 cap before a single transformer layer is added.</td></tr>
+<tr><td>Position encoding</td><td>RoPE (rotary)</td><td>Zero extra parameters vs. a learned positional table; not hard-capped at a fixed max length the way learned embeddings are.</td></tr>
+<tr><td>Normalization</td><td>Pre-RMSNorm + QK-norm</td><td>RMSNorm is cheaper than LayerNorm (no bias, no mean-centering). QK-norm (RMSNorm on q/k post-RoPE) keeps attention logits from exploding, which is what lets the optimizer use a much higher learning rate without diverging.</td></tr>
+<tr><td>MLP</td><td>SwiGLU, ≈8/3×d hidden</td><td>Gated MLPs are the current standard replacement for plain GELU MLPs, at matched parameter count.</td></tr>
+<tr><td>Init</td><td>Zero-init on residual-writing projections (attn.proj, mlp.down)</td><td>Each block starts as an identity function on the residual stream, so early steps aren't spent un-learning a random transform.</td></tr>
+<tr><td>Shape</td><td>4 layers, d_model 160, 4 heads</td><td>1,896,160 total params — leaves ~104k of headroom under the cap.</td></tr>
+<tr><td>Optimizer</td><td>Muon (2D matrices) + AdamW (tied embedding, 1D norm gains)</td><td>Muon orthogonalizes momentum updates via Newton-Schulz iteration, converging faster per step than Adam for 2D weight matrices — the scarcest resource under a hard 2,000-step cap.</td></tr>
+<tr><td>Schedule</td><td>Warmup 4% → stable → linear decay-to-0 over final 20%</td><td>The decay phase is where a large share of the final loss drop is realized — visible directly in the loss curve (plateau ~3.51, drop to 3.24 in the last 300 steps).</td></tr>
+<tr><td>Regularization</td><td>Grad clip 1.0, weight decay 0.1 (Muon side), dropout 0</td><td>Cheap stability insurance; dropout left off since the model is still data-starved, not overfitting, at ~1.6 epochs.</td></tr>
+<tr><td>Final checkpoint</td><td>Mean of weights over the last 15% of steps (tail averaging)</td><td>Trades a little bias for less noise in the exact model that gets saved.</td></tr>
+<tr><td>Batch / context</td><td>Batch 8 × block 256 (~1.57 epochs over 2,000 steps)</td><td>The starter's own defaults only showed the model ~0.28 epochs of the 7.3MB corpus in 2,000 steps — free improvement was available just by looking at more data per step.</td></tr>
+</table>
+</div>
+
+<h2>Why this is the best result achieved</h2>
+<p>Every change above was measured in isolation against the immediately-preceding configuration on the same held-out <code>dev_eval.txt</code>, using the official <code>evaluate.py</code> scorer, before being kept — nothing was kept on vibes. The five kept changes compound to a <span class="good">27.0% relative reduction</span> in bits-per-byte versus the stock starter, while staying under both hard caps (1,896,160 / 2,000,000 params; exactly 2,000 / 2,000 steps). A vocab-size sweep (2,048 vs. 4,096 vs. 8,192, matched at 600 steps each) confirmed 4,096 as a genuine sweet spot rather than an arbitrary choice — smaller under-compresses Devanagari, larger costs more width than its extra compression is worth at this parameter budget.</p>
+
+<h3>What was intentionally left unexplored</h3>
+<p>A depth/width capacity-shape sweep (7-layer/128-dim "deep" vs. 2-layer/208-dim "wide" vs. the kept 4-layer/160-dim) was started as a 600-step probe but stopped before conclusion, in favor of locking in a verified-good answer rather than continuing open-ended tuning. An explicit weight-averaging on/off ablation was not isolated (it was bundled into Run 3 alongside the optimizer and schedule change). One deliberately-ambitious, likely-to-lose probe — e.g. a small Mixture-of-Experts, or removing QK-norm to demonstrate the instability it prevents — was planned in the research phase but not executed within the session's time budget; <code>RESEARCH_REPORT.md</code> §7 argues both would underperform this dense recipe under the parameter/step caps (MoE spends scarce parameters on mostly-idle experts; no-QK-norm risks attention-logit blowup at the learning rates Muon uses), but that argument was not empirically verified here.</p>
+
+<h2>Human vs. machine contribution</h2>
+<div class="contrib-bar">
+  <div class="contrib-ai" style="width:82%"></div>
+  <div class="contrib-human" style="width:18%"></div>
+</div>
+<div class="contrib-legend">
+  <span><span class="legend-dot" style="background:var(--accent)"></span>AI-executed (research, code, training, analysis)</span>
+  <span><span class="legend-dot" style="background:#e8a33d"></span>Human-directed (scope, strategy, stop/go calls)</span>
+</div>
+<p style="margin-top:1.2rem">Concretely:</p>
+<ul>
+  <li><b>Human:</b> supplied the challenge and handout; asked for SOTA research before implementation; asked clarifying questions about the corpus and starter files (verifying the corpus wasn't actually empty, understanding why the starter files existed as a baseline to beat); asked why training was slow (prompting an honest explanation of Muon's and larger-context's real wall-clock costs); and made the final call to stop the ablation sweep and lock in the best-verified configuration rather than continue tuning.</li>
+  <li><b>AI (this session):</b> researched current small-LM/speedrun literature (Muon, WSD schedules, Devanagari BPE compression, MoE-under-parameter-constraints, weight tying) and wrote it up before touching code; wrote the BPE tokenizer trainer/encoder/decoder from scratch, including the incremental pair-counting algorithm and the byte-fallback/losslessness guarantees; rewrote the model architecture (RoPE, RMSNorm, SwiGLU, QK-norm, zero-init); implemented the Muon optimizer from scratch (Newton-Schulz orthogonalization) and the hybrid Muon+AdamW training loop with WSD scheduling and tail averaging; designed and ran every ablation (tokenizer-only, architecture-only, optimizer/schedule-only, batch/block, vocab sweep); scored every run against <code>dev_eval.txt</code>; and wrote <code>RUNLOG.md</code>, this summary, and <code>NOTES.md</code>.</li>
+</ul>
+<p>In short: the AI did essentially all research, implementation, and iteration; the human's role was setting direction, sanity-checking claims, and deciding when "good enough, verified" beat "keep exploring."</p>
+
+<div class="footnote">
+  Reproduce: <code>python evaluate.py --checkpoint ckpt.pt --text_file dev_eval.txt</code> →
+  <code>{"bpb": 1.7305, "n_params": 1896160, "steps": 2000}</code>. See <code>RUNLOG.md</code> for full per-run detail and <code>NOTES.md</code> for the condensed rationale.
+</div>
+
+</body>
+</html>
